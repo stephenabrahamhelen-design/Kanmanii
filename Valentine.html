@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle at top, #1a1a40, #000);
+}
+
+/* STARS */
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .3; }
+  to { opacity: 1; }
+}
+
+/* CARD */
+.card {
+  position: relative;
+  background: rgba(255,255,255,0.95);
+  width: 92%;
+  max-width: 430px;
+  padding: 25px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,.4);
+  margin: auto;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* TITLE */
+.title {
+  font-size: 26px;
+  color: #ff4d6d;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+/* ANIME COUPLE IMAGE */
+.couple {
+  width: 230px;
+  height: 160px;
+  margin: auto;
+  background: url("https://i.imgur.com/VZ6G3hW.png") center/contain no-repeat;
+  animation: float 3s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-12px); }
+}
+
+/* LOVE LETTER */
+.letter {
+  min-height: 110px;
+  font-size: 16px;
+  color: #444;
+  margin: 15px 0;
+}
+
+/* BUTTONS */
+.buttons button {
+  padding: 12px 24px;
+  font-size: 18px;
+  border-radius: 30px;
+  border: none;
+  margin: 10px;
+  cursor: pointer;
+}
+
+.yes {
+  background: linear-gradient(to right, #ff4d6d, #ff85a2);
+  color: white;
+}
+
+.no {
+  background: #ddd;
+}
+
+/* SUCCESS MESSAGE */
+.success {
+  display: none;
+  font-size: 22px;
+  color: #ff4d6d;
+  font-weight: bold;
+  animation: pop 1s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+/* HEARTS */
+.heart {
+  position: absolute;
+  font-size: 22px;
+  animation: rise 3s linear forwards;
+}
+
+@keyframes rise {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-400px) scale(2);
+    opacity: 0;
+  }
+}
+
+/* SAKURA PETALS */
+.petal {
+  position: absolute;
+  font-size: 18px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  from {
+    transform: translateY(-20px) rotate(0deg);
+  }
+  to {
+    transform: translateY(100vh) rotate(360deg);
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- STAR BACKGROUND -->
+<script>
+for(let i=0;i<100;i++){
+  let star=document.createElement("div");
+  star.className="star";
+  star.style.left=Math.random()*100+"%";
+  star.style.top=Math.random()*100+"%";
+  document.body.appendChild(star);
+}
+</script>
+
+<!-- MAIN CARD -->
+<div class="card">
+
+  <div class="title">Will You Be My Valentine? 💖</div>
+
+  <div class="couple"></div>
+
+  <div id="letter" class="letter"></div>
+
+  <div class="buttons" id="buttons">
+    <button class="yes" onclick="yesClicked()">YES 💘</button>
+    <button class="no" onclick="moveNo()">NO 🙈</button>
+  </div>
+
+  <div id="success" class="success">
+    YAYYYY 😍💍💕 <br>
+    You just made me the happiest person alive ❤️  
+  </div>
+
+</div>
+
+<script>
+
+/* LOVE LETTER TYPE EFFECT */
+const message = `My love ❤️,
+
+In every universe and every lifetime,
+I would still choose you.
+
+You are my heartbeat,
+my smile, my forever Valentine 💕`;
+
+let index = 0;
+
+function typing(){
+  if(index < message.length){
+    document.getElementById("letter").innerHTML += message.charAt(index);
+    index++;
+    setTimeout(typing, 35);
+  }
+}
+typing();
+
+/* RUNAWAY NO BUTTON */
+function moveNo(){
+  const btn = document.querySelector(".no");
+  btn.style.position = "relative";
+  btn.style.left = Math.random()*180 - 90 + "px";
+  btn.style.top = Math.random()*180 - 90 + "px";
+}
+
+/* YES BUTTON MAGIC */
+function yesClicked(){
+  document.getElementById("buttons").style.display = "none";
+  document.getElementById("success").style.display = "block";
+
+  for(let i=0;i<60;i++){
+    createHeart();
+  }
+}
+
+/* HEART CREATOR */
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random()*window.innerWidth + "px";
+  heart.style.bottom = "0px";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(), 3000);
+}
+
+/* SAKURA PETALS */
+function createPetal(){
+  const petal = document.createElement("div");
+  petal.className = "petal";
+  petal.innerHTML = "🌸";
+  petal.style.left = Math.random()*100 + "%";
+  petal.style.animationDuration = (Math.random()*3 + 4) + "s";
+  document.body.appendChild(petal);
+
+  setTimeout(()=>petal.remove(), 7000);
+}
+
+setInterval(createPetal, 350);
+
+</script>
+
+</body>
+</html>
